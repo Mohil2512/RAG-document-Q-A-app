@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "documind-rag"
+version = "0.1.0"
+description = "A document-grounded question answering application."
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "fastapi>=0.110,<1.0",
+    "anthropic>=0.25,<1.0",
+    "chromadb>=0.5,<2.0",
+    "httpx>=0.27,<1.0",
+    "openai>=1.30,<3.0",
+    "pypdf>=4.2,<6.0",
+    "pydantic-settings>=2.2,<3.0",
+    "python-multipart>=0.0.9,<1.0",
+    "uvicorn[standard]>=0.27,<1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27,<1.0",
+    "pytest>=8.0,<9.0",
+    "pytest-cov>=5.0,<6.0",
+    "ruff>=0.4,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+branch = true
+source = ["app"]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
